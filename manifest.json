@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "Skribbl Auto-Draw",
+  "version": "1.0.0",
+  "description": "Automatically draw words in skribbl.io with human-like strokes",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://skribbl.io/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://skribbl.io/*"
+      ],
+      "js": [
+        "content/drawings.js",
+        "content/dynamicGenerator.js",
+        "content/imageTracer.js",
+        "content/canvasController.js",
+        "content/drawingEngine.js",
+        "content/wordDetector.js",
+        "content/ui.js",
+        "content/main.js"
+      ],
+      "css": [
+        "styles.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "128": "icons/icon128.png"
+  }
+}

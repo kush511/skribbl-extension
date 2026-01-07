@@ -1,0 +1,345 @@
+/* Skribbl Auto-Draw - In-page UI Styles */
+
+#skribbl-autodraw-ui {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 220px;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  border: 1px solid #0f3460;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 13px;
+  color: #e0e0e0;
+  z-index: 999999;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+#skribbl-autodraw-ui * {
+  box-sizing: border-box;
+}
+
+/* Header */
+.sad-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  background: linear-gradient(90deg, #e94560 0%, #ff6b6b 100%);
+  cursor: grab;
+  user-select: none;
+}
+
+.sad-title {
+  font-weight: 600;
+  font-size: 14px;
+  color: white;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.sad-minimize {
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  transition: background 0.2s;
+}
+
+.sad-minimize:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Content */
+.sad-content {
+  padding: 12px;
+}
+
+/* Status & Word Display */
+.sad-status,
+.sad-word {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+}
+
+.sad-status-label,
+.sad-word-label {
+  color: #888;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.sad-status-value {
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+}
+
+.sad-status-idle {
+  color: #aaa;
+}
+
+.sad-status-drawing {
+  color: #4ade80;
+  background: rgba(74, 222, 128, 0.15);
+  animation: pulse 1.5s infinite;
+}
+
+.sad-status-success {
+  color: #22c55e;
+  background: rgba(34, 197, 94, 0.15);
+}
+
+.sad-status-error {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.15);
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.sad-word-value {
+  font-weight: 600;
+  color: #fff;
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Controls */
+.sad-controls {
+  margin-bottom: 12px;
+}
+
+.sad-control-row {
+  margin-bottom: 10px;
+}
+
+.sad-control-row label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: #ccc;
+}
+
+.sad-control-row input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #e94560;
+  cursor: pointer;
+}
+
+.sad-control-row input[type="range"] {
+  width: 100%;
+  height: 6px;
+  margin-top: 6px;
+  border-radius: 3px;
+  background: #333;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+.sad-control-row input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #e94560;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(233, 69, 96, 0.4);
+  transition: transform 0.2s;
+}
+
+.sad-control-row input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+.sad-control-row input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: none;
+  border-radius: 50%;
+  background: #e94560;
+  cursor: pointer;
+}
+
+/* Manual Word Input */
+.sad-manual-input {
+  margin-bottom: 12px;
+}
+
+.sad-manual-input input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #333;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.sad-manual-input input:focus {
+  border-color: #e94560;
+}
+
+.sad-manual-input input::placeholder {
+  color: #666;
+}
+
+/* Buttons */
+.sad-buttons {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.sad-btn {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.sad-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.sad-btn-draw {
+  background: linear-gradient(90deg, #4ade80 0%, #22c55e 100%);
+  color: #000;
+}
+
+.sad-btn-draw:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(74, 222, 128, 0.4);
+}
+
+.sad-btn-stop {
+  background: linear-gradient(90deg, #f43f5e 0%, #e11d48 100%);
+  color: white;
+}
+
+.sad-btn-stop:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(244, 63, 94, 0.4);
+}
+
+.sad-btn-test {
+  background: linear-gradient(90deg, #60a5fa 0%, #3b82f6 100%);
+  color: white;
+  width: 100%;
+}
+
+.sad-btn-test:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(96, 165, 250, 0.4);
+}
+
+/* Footer */
+.sad-footer {
+  text-align: center;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sad-drawing-count {
+  font-size: 11px;
+  color: #666;
+}
+
+/* Image Section */
+.sad-image-section {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sad-section-label {
+  font-size: 11px;
+  color: #888;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.sad-btn-paste {
+  background: linear-gradient(90deg, #a855f7 0%, #9333ea 100%);
+  color: white;
+}
+
+.sad-btn-paste:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(168, 85, 247, 0.4);
+}
+
+.sad-btn-upload {
+  background: linear-gradient(90deg, #f97316 0%, #ea580c 100%);
+  color: white;
+  cursor: pointer;
+  text-align: center;
+}
+
+.sad-btn-upload:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(249, 115, 22, 0.4);
+}
+
+.sad-image-preview {
+  margin-top: 10px;
+  text-align: center;
+}
+
+.sad-image-preview img {
+  max-width: 100%;
+  max-height: 100px;
+  border-radius: 8px;
+  border: 2px solid #333;
+  margin-bottom: 8px;
+}
+
+.sad-btn-trace {
+  background: linear-gradient(90deg, #10b981 0%, #059669 100%);
+  color: white;
+  width: 100%;
+}
+
+.sad-btn-trace:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+}

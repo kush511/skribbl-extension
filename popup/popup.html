@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skribbl Auto-Draw</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <header class="popup-header">
+      <h1>✏️ Skribbl Auto-Draw</h1>
+    </header>
+
+    <main class="popup-main">
+      <section class="setting-group">
+        <div class="setting-row toggle-row">
+          <label for="enabled">Enable Auto-Draw</label>
+          <input type="checkbox" id="enabled" class="toggle">
+        </div>
+
+        <div class="setting-row toggle-row">
+          <label for="autoDrawOnWord">Auto-draw when word detected</label>
+          <input type="checkbox" id="autoDrawOnWord" class="toggle">
+        </div>
+      </section>
+
+      <section class="setting-group">
+        <div class="setting-row">
+          <label>
+            Drawing Speed
+            <span class="value" id="speedValue">1.0x</span>
+          </label>
+          <input type="range" id="speedMultiplier" 
+                 min="0.2" max="3" step="0.1" value="1">
+        </div>
+
+        <div class="setting-row">
+          <label>
+            Humanization Level
+            <span class="value" id="humanValue">50%</span>
+          </label>
+          <input type="range" id="humanizationLevel" 
+                 min="0" max="1" step="0.1" value="0.5">
+        </div>
+      </section>
+
+      <section class="action-section">
+        <button id="triggerDraw" class="btn btn-primary">
+          Draw Now
+        </button>
+      </section>
+
+      <section class="info-section">
+        <p class="status" id="status">
+          Open skribbl.io to use
+        </p>
+        <p class="word-count">
+          <span id="wordCount">40+</span> words available
+        </p>
+      </section>
+    </main>
+
+    <footer class="popup-footer">
+      <a href="https://skribbl.io" target="_blank">Open skribbl.io</a>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
